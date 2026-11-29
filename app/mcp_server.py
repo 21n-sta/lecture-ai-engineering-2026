@@ -10,6 +10,7 @@
 第3回では tools.py の関数を agent.py に直接登録した。MCP サーバーにすると、同じ関数を
 エージェントのプログラム（app/mcp_agent.py）からも、MCP に対応したほかのソフトウェアからも、
 共通の手順で使えるようになる。
+
 """
 
 import argparse
@@ -27,8 +28,10 @@ server = MCPServer(
 # 第3回と同じ関数を、そのまま MCP のツールとして公開する。docstring と型ヒントが説明文になる
 server.tool()(tools.search_glossary)
 
+
 # TODO(宿題・基礎): get_lecture_summary も公開しよう
 
+server.tool()(tools.make_quiz)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="用語集 MCP サーバー")
@@ -40,7 +43,6 @@ def main() -> None:
     else:
         # stdio では標準出力がプロトコルの通信路になるので、print してはいけない
         server.run()
-
 
 if __name__ == "__main__":
     main()
